@@ -1,0 +1,797 @@
+{
+  "model_id": "M1_VGG16",
+  "checkpoint": "results/checkpoints/m1_vgg16_best.pt",
+  "checkpoint_sha256": "63321d349f001256f7f7bcee51165c730384e7f303721af56f3a6c6ba3184aff",
+  "prediction_consistency_max_abs_diff": 1.2057357789974077e-07,
+  "target_explained": "PNEUMONIA class (index 1); BOTH Grad-CAM and primary LIME explain pre-sigmoid raw logit (ablation also logs sigmoid-probability LIME).",
+  "gradcam_config": {
+    "target_layer": "features[28]/ReLU (block5_conv3, 512-ch 14\u00d714 spatial tensor)",
+    "upsampling": "bilinear to 224x224",
+    "scaling": "ReLU + per-image min-max [0, 1]",
+    "mean_runtime_sec_per_image": 0.0173
+  },
+  "lime_config": {
+    "primary_target_space": "raw_logit",
+    "ablation_target_space": "sigmoid_probability",
+    "segmentation": "SLIC (n_segments=60, compactness=10, sigma=1, start_label=0)",
+    "num_samples": 1000,
+    "subset_num_samples": 500,
+    "baseline": "ImageNet channel mean gray [0.485, 0.456, 0.406] (exact 0.0 after normalization)",
+    "distance_metric": "cosine",
+    "kernel_width": 0.25,
+    "surrogate": "weighted Ridge(alpha=1.0, fit_intercept=True)",
+    "seed_primary": 42,
+    "seed_stability": 123,
+    "mean_runtime_sec_per_image": 12.0644,
+    "mean_prob_ablation_runtime_sec_per_image": 12.0225,
+    "gradcam_speedup_ratio": 699.2
+  },
+  "blank_baseline_audit": {
+    "M1_VGG16": {
+      "imagenet_mean_gray": {
+        "logit": 2.3411,
+        "prob": 0.912224
+      },
+      "pure_black": {
+        "logit": 1.4862,
+        "prob": 0.815506
+      },
+      "pure_white": {
+        "logit": 1.5619,
+        "prob": 0.82662
+      }
+    },
+    "M2_DenseNet121": {
+      "imagenet_mean_gray": {
+        "logit": 8.3816,
+        "prob": 0.999771
+      },
+      "pure_black": {
+        "logit": 5.3229,
+        "prob": 0.995145
+      },
+      "pure_white": {
+        "logit": 7.047,
+        "prob": 0.999131
+      }
+    }
+  },
+  "cross_model_context": {
+    "models": {
+      "M1_VGG16": {
+        "tp_prob_eq_1": 336,
+        "tp_total": 389,
+        "fp_prob_eq_1": 13,
+        "fp_total": 103,
+        "prob_gt_0999": 420,
+        "prob_lt_0001": 64,
+        "tp_logit_median": 29.43,
+        "tp_logit_max": 60.5,
+        "fp_logit_median": 5.29,
+        "fp_logit_max": 29.26,
+        "tn_logit_median": -6.86,
+        "tn_logit_min": -24.33,
+        "fn_count": 1,
+        "fn_filenames": [
+          "person154_bacteria_728.jpeg"
+        ],
+        "subtype_recall": {
+          "bacteria": {
+            "n": 242,
+            "recall": 0.9959,
+            "fn_count": 1,
+            "mean_logit": 33.42
+          },
+          "virus": {
+            "n": 148,
+            "recall": 1.0,
+            "fn_count": 0,
+            "mean_logit": 24.16
+          }
+        }
+      },
+      "M2_DenseNet121": {
+        "tp_prob_eq_1": 0,
+        "tp_total": 389,
+        "fp_prob_eq_1": 0,
+        "fp_total": 91,
+        "prob_gt_0999": 279,
+        "prob_lt_0001": 32,
+        "tp_logit_median": 8.26,
+        "tp_logit_max": 12.55,
+        "fp_logit_median": 1.51,
+        "fp_logit_max": 10.78,
+        "tn_logit_median": -4.91,
+        "tn_logit_min": -15.36,
+        "fn_count": 1,
+        "fn_filenames": [
+          "person154_bacteria_728.jpeg"
+        ],
+        "subtype_recall": {
+          "bacteria": {
+            "n": 242,
+            "recall": 0.9959,
+            "fn_count": 1,
+            "mean_logit": 8.03
+          },
+          "virus": {
+            "n": 148,
+            "recall": 1.0,
+            "fn_count": 0,
+            "mean_logit": 7.18
+          }
+        }
+      },
+      "M3_VGG16_LogReg": {
+        "tp_prob_eq_1": 61,
+        "tp_total": 387,
+        "fp_prob_eq_1": 0,
+        "fp_total": 126,
+        "prob_gt_0999": 406,
+        "prob_lt_0001": 44,
+        "tp_logit_median": 18.37,
+        "tp_logit_max": 41.62,
+        "fp_logit_median": 5.83,
+        "fp_logit_max": 19.79,
+        "tn_logit_median": -6.16,
+        "tn_logit_min": -23.24,
+        "fn_count": 3,
+        "fn_filenames": [
+          "person154_bacteria_728.jpeg",
+          "person20_virus_51.jpeg",
+          "person88_bacteria_439.jpeg"
+        ],
+        "subtype_recall": {
+          "bacteria": {
+            "n": 242,
+            "recall": 0.9917,
+            "fn_count": 2,
+            "mean_logit": 19.67
+          },
+          "virus": {
+            "n": 148,
+            "recall": 0.9932,
+            "fn_count": 1,
+            "mean_logit": 16.28
+          }
+        }
+      }
+    },
+    "case_panel": {
+      "C1": {
+        "filename": "IM-0070-0001.jpeg",
+        "true_label": 0,
+        "M1_prob": 0.0,
+        "M1_logit": -24.33,
+        "M1_pred": 0,
+        "M2_prob": 0.0,
+        "M2_logit": -15.36,
+        "M2_pred": 0,
+        "M3_prob": 1.9e-05,
+        "M3_logit": -10.88,
+        "M3_pred": 0
+      },
+      "C2": {
+        "filename": "person100_bacteria_475.jpeg",
+        "true_label": 1,
+        "M1_prob": 1.0,
+        "M1_logit": 22.05,
+        "M1_pred": 1,
+        "M2_prob": 0.999528,
+        "M2_logit": 7.66,
+        "M2_pred": 1,
+        "M3_prob": 1.0,
+        "M3_logit": 18.36,
+        "M3_pred": 1
+      },
+      "C3": {
+        "filename": "NORMAL2-IM-0233-0001.jpeg",
+        "true_label": 0,
+        "M1_prob": 1.0,
+        "M1_logit": 20.81,
+        "M1_pred": 1,
+        "M2_prob": 0.991746,
+        "M2_logit": 4.79,
+        "M2_pred": 1,
+        "M3_prob": 0.999999,
+        "M3_logit": 13.62,
+        "M3_pred": 1
+      },
+      "C4": {
+        "filename": "person154_bacteria_728.jpeg",
+        "true_label": 1,
+        "M1_prob": 0.004756,
+        "M1_logit": -5.34,
+        "M1_pred": 0,
+        "M2_prob": 0.061729,
+        "M2_logit": -2.72,
+        "M2_pred": 0,
+        "M3_prob": 0.003397,
+        "M3_logit": -5.68,
+        "M3_pred": 0
+      },
+      "C5": {
+        "filename": "person15_virus_46.jpeg",
+        "true_label": 1,
+        "M1_prob": 0.703691,
+        "M1_logit": 0.86,
+        "M1_pred": 1,
+        "M2_prob": 0.969912,
+        "M2_logit": 3.47,
+        "M2_pred": 1,
+        "M3_prob": 0.998512,
+        "M3_logit": 6.51,
+        "M3_pred": 1
+      },
+      "C6": {
+        "filename": "IM-0071-0001.jpeg",
+        "true_label": 0,
+        "M1_prob": 0.205205,
+        "M1_logit": -1.35,
+        "M1_pred": 1,
+        "M2_prob": 0.084148,
+        "M2_logit": -2.39,
+        "M2_pred": 0,
+        "M3_prob": 0.021091,
+        "M3_logit": -3.84,
+        "M3_pred": 0
+      }
+    }
+  },
+  "m2_cross_model_gradcam": {
+    "model_id": "M2_DenseNet121",
+    "checkpoint_sha256": "abc19b9fbb2601b4bb1dff30e8979c5b096698722e9024517f0fc57b87bcc517",
+    "target_layer": "post-norm5 ReLU feature map (final 1024-ch 7\u00d77 spatial tensor)",
+    "cases": [
+      {
+        "case_id": "C1",
+        "outcome": "TN",
+        "filename": "IM-0070-0001.jpeg",
+        "prob": 0.0,
+        "logit": -15.3581,
+        "border_share": 0.0,
+        "rho_vs_m1": null,
+        "peak_yx": [
+          0,
+          0
+        ],
+        "is_zero_map": true
+      },
+      {
+        "case_id": "C2",
+        "outcome": "TP",
+        "filename": "person100_bacteria_475.jpeg",
+        "prob": 0.999528,
+        "logit": 7.6586,
+        "border_share": 0.2363,
+        "rho_vs_m1": 0.3245,
+        "peak_yx": [
+          144,
+          48
+        ],
+        "is_zero_map": false
+      },
+      {
+        "case_id": "C3",
+        "outcome": "FP",
+        "filename": "NORMAL2-IM-0233-0001.jpeg",
+        "prob": 0.991746,
+        "logit": 4.7887,
+        "border_share": 0.2592,
+        "rho_vs_m1": 0.0577,
+        "peak_yx": [
+          80,
+          48
+        ],
+        "is_zero_map": false
+      },
+      {
+        "case_id": "C4",
+        "outcome": "FN",
+        "filename": "person154_bacteria_728.jpeg",
+        "prob": 0.06173,
+        "logit": -2.7213,
+        "border_share": 0.3884,
+        "rho_vs_m1": -0.3435,
+        "peak_yx": [
+          80,
+          47
+        ],
+        "is_zero_map": false
+      }
+    ]
+  },
+  "per_case": [
+    {
+      "case_id": "C1",
+      "outcome": "TN",
+      "filename": "IM-0070-0001.jpeg",
+      "true_name": "NORMAL",
+      "pred_name": "NORMAL",
+      "prob_pneumonia": 0.0,
+      "logit_pneumonia": -24.325197,
+      "lime_r2": 0.7376,
+      "lime_r2_seed123": 0.7634,
+      "lime_stability_spearman": 0.9133,
+      "lime_stability_top5_jaccard": 1.0,
+      "lime_coef_range": [
+        -3.217,
+        0.73
+      ],
+      "lime_prob_r2": 0.6333,
+      "lime_prob_r2_seed123": 0.6366,
+      "lime_prob_stability_spearman": 0.8931,
+      "lime_prob_stability_top5_jaccard": 1.0,
+      "lime_prob_pos_border_share": 0.7461,
+      "lime_prob_coef_range": [
+        -0.24144,
+        0.07104
+      ],
+      "agreement_spearman": 0.3163,
+      "agreement_iou20": 0.2045,
+      "gradcam_border_share": 0.485,
+      "lime_pos_border_share": 0.8379,
+      "del_gradcam": [
+        0.0,
+        0.0,
+        1e-05,
+        2e-05,
+        2e-05,
+        0.04731
+      ],
+      "del_gradcam_logit": [
+        -24.325,
+        -13.185,
+        -11.661,
+        -10.926,
+        -10.763,
+        -3.003
+      ],
+      "del_lime": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "del_lime_logit": [
+        -24.325,
+        -23.364,
+        -25.323,
+        -24.971,
+        -24.603,
+        -23.237
+      ]
+    },
+    {
+      "case_id": "C2",
+      "outcome": "TP",
+      "filename": "person100_bacteria_475.jpeg",
+      "true_name": "PNEUMONIA",
+      "pred_name": "PNEUMONIA",
+      "prob_pneumonia": 1.0,
+      "logit_pneumonia": 22.053776,
+      "lime_r2": 0.4319,
+      "lime_r2_seed123": 0.3893,
+      "lime_stability_spearman": 0.9122,
+      "lime_stability_top5_jaccard": 0.6667,
+      "lime_coef_range": [
+        -0.861,
+        1.077
+      ],
+      "lime_prob_r2": 0.0653,
+      "lime_prob_r2_seed123": 0.0782,
+      "lime_prob_stability_spearman": 0.218,
+      "lime_prob_stability_top5_jaccard": 0.1111,
+      "lime_prob_pos_border_share": 0.3603,
+      "lime_prob_coef_range": [
+        -0.0003,
+        0.00034
+      ],
+      "agreement_spearman": 0.0921,
+      "agreement_iou20": 0.2239,
+      "gradcam_border_share": 0.1728,
+      "lime_pos_border_share": 0.2747,
+      "del_gradcam": [
+        1.0,
+        0.99989,
+        0.99983,
+        0.99962,
+        0.99741,
+        0.99881
+      ],
+      "del_gradcam_logit": [
+        22.054,
+        9.109,
+        8.667,
+        7.884,
+        5.952,
+        6.73
+      ],
+      "del_lime": [
+        1.0,
+        1.0,
+        0.99952,
+        0.99988,
+        0.99948,
+        0.99473
+      ],
+      "del_lime_logit": [
+        22.054,
+        16.527,
+        7.632,
+        9.021,
+        7.555,
+        5.241
+      ]
+    },
+    {
+      "case_id": "C3",
+      "outcome": "FP",
+      "filename": "NORMAL2-IM-0233-0001.jpeg",
+      "true_name": "NORMAL",
+      "pred_name": "PNEUMONIA",
+      "prob_pneumonia": 1.0,
+      "logit_pneumonia": 20.806746,
+      "lime_r2": 0.6066,
+      "lime_r2_seed123": 0.585,
+      "lime_stability_spearman": 0.9094,
+      "lime_stability_top5_jaccard": 0.6667,
+      "lime_coef_range": [
+        -1.337,
+        3.409
+      ],
+      "lime_prob_r2": 0.0856,
+      "lime_prob_r2_seed123": 0.0891,
+      "lime_prob_stability_spearman": 0.4117,
+      "lime_prob_stability_top5_jaccard": 0.25,
+      "lime_prob_pos_border_share": 0.4847,
+      "lime_prob_coef_range": [
+        -0.00117,
+        0.00135
+      ],
+      "agreement_spearman": 0.127,
+      "agreement_iou20": 0.224,
+      "gradcam_border_share": 0.4467,
+      "lime_pos_border_share": 0.5517,
+      "del_gradcam": [
+        1.0,
+        1.0,
+        0.99998,
+        0.99989,
+        0.99758,
+        0.99766
+      ],
+      "del_gradcam_logit": [
+        20.807,
+        16.573,
+        10.997,
+        9.119,
+        6.022,
+        6.056
+      ],
+      "del_lime": [
+        1.0,
+        1.0,
+        1.0,
+        0.99754,
+        0.79382,
+        0.16729
+      ],
+      "del_lime_logit": [
+        20.807,
+        20.017,
+        16.769,
+        6.007,
+        1.348,
+        -1.605
+      ]
+    },
+    {
+      "case_id": "C4",
+      "outcome": "FN",
+      "filename": "person154_bacteria_728.jpeg",
+      "true_name": "PNEUMONIA",
+      "pred_name": "NORMAL",
+      "prob_pneumonia": 0.004756,
+      "logit_pneumonia": -5.34349,
+      "lime_r2": 0.6892,
+      "lime_r2_seed123": 0.6986,
+      "lime_stability_spearman": 0.8571,
+      "lime_stability_top5_jaccard": 1.0,
+      "lime_coef_range": [
+        -2.311,
+        0.832
+      ],
+      "lime_prob_r2": 0.4518,
+      "lime_prob_r2_seed123": 0.4646,
+      "lime_prob_stability_spearman": 0.6407,
+      "lime_prob_stability_top5_jaccard": 1.0,
+      "lime_prob_pos_border_share": 0.3732,
+      "lime_prob_coef_range": [
+        -0.12815,
+        0.05475
+      ],
+      "agreement_spearman": 0.0815,
+      "agreement_iou20": 0.0465,
+      "gradcam_border_share": 0.3978,
+      "lime_pos_border_share": 0.4037,
+      "del_gradcam": [
+        0.00476,
+        0.32227,
+        0.76552,
+        0.93825,
+        0.82057,
+        0.86899
+      ],
+      "del_gradcam_logit": [
+        -5.343,
+        -0.743,
+        1.183,
+        2.721,
+        1.52,
+        1.892
+      ],
+      "del_lime": [
+        0.00476,
+        0.00042,
+        0.00012,
+        0.00022,
+        0.00248,
+        0.00141
+      ],
+      "del_lime_logit": [
+        -5.343,
+        -7.765,
+        -9.04,
+        -8.442,
+        -5.999,
+        -6.565
+      ]
+    }
+  ],
+  "deletion_and_border_audit": {
+    "n_pneumonia_subset": 20,
+    "n_border_audit_subset": 40,
+    "lime_subset_num_samples": 500,
+    "lime_subset_mean_r2": 0.6498,
+    "fracs": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "subset_mean_logit_gradcam": [
+      26.795,
+      20.505,
+      16.793,
+      12.336,
+      10.439,
+      9.142
+    ],
+    "subset_mean_logit_lime": [
+      26.795,
+      23.621,
+      20.296,
+      13.628,
+      9.202,
+      4.033
+    ],
+    "subset_mean_logit_random": [
+      26.795,
+      45.056,
+      37.147,
+      30.315,
+      28.137,
+      28.931
+    ],
+    "subset_mean_logit_norm_gradcam": [
+      1.0,
+      0.7681,
+      0.6471,
+      0.4968,
+      0.3958,
+      0.4033
+    ],
+    "subset_mean_logit_norm_lime": [
+      1.0,
+      0.9007,
+      0.7735,
+      0.4869,
+      0.3064,
+      0.1006
+    ],
+    "subset_mean_logit_norm_random": [
+      1.0,
+      1.9914,
+      1.664,
+      1.3751,
+      1.2781,
+      1.335
+    ],
+    "auc_logit_norm_gradcam": 0.5226,
+    "auc_logit_norm_lime": 0.4655,
+    "auc_logit_norm_random": 1.4242,
+    "logit_drop_at_20pct_gradcam": 14.46,
+    "logit_drop_at_20pct_lime": 13.17,
+    "logit_drop_at_20pct_random": -3.52,
+    "subset_mean_gradcam": [
+      0.99989,
+      0.9999,
+      0.99991,
+      0.99889,
+      0.98595,
+      0.99425
+    ],
+    "subset_mean_lime": [
+      0.99989,
+      0.99986,
+      0.99996,
+      0.9942,
+      0.94617,
+      0.7874
+    ],
+    "subset_mean_random": [
+      0.99989,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "auc_prob_gradcam": 0.99438,
+    "auc_prob_lime": 0.94015,
+    "auc_prob_random": 0.99999,
+    "drop_at_20pct_gradcam": 0.001,
+    "drop_at_20pct_lime": 0.00569,
+    "drop_at_20pct_random": -0.00011,
+    "mean_border_energy_gradcam_n40": 0.34676,
+    "mean_border_energy_lime_pos_n40": 0.51658,
+    "mean_border_energy_gradcam_pneu20": 0.35325,
+    "mean_border_energy_gradcam_norm20": 0.34027,
+    "mean_border_energy_lime_pos_pneu20": 0.49737,
+    "mean_border_energy_lime_pos_norm20": 0.53579,
+    "uniform_border_area_fraction": 0.36
+  },
+  "borderline_cases": [
+    {
+      "case_id": "C5",
+      "outcome": "TP (viral, borderline)",
+      "filename": "person15_virus_46.jpeg",
+      "true_name": "PNEUMONIA",
+      "pred_name": "PNEUMONIA",
+      "prob_pneumonia": 0.703691,
+      "logit_pneumonia": 0.864938,
+      "exact_dup_in_trainval": false,
+      "patient_overlap_with_trainval": true,
+      "lime_r2": 0.5904,
+      "lime_r2_seed123": 0.5996,
+      "lime_stability_spearman": 0.9318,
+      "lime_stability_top5_jaccard": 0.6667,
+      "lime_coef_range": [
+        -2.552,
+        2.62
+      ],
+      "lime_prob_r2": 0.172,
+      "lime_prob_r2_seed123": 0.1114,
+      "lime_prob_stability_spearman": 0.6986,
+      "lime_prob_stability_top5_jaccard": 0.25,
+      "lime_prob_pos_border_share": 0.2528,
+      "lime_prob_coef_range": [
+        -0.02393,
+        0.01849
+      ],
+      "agreement_spearman": 0.0971,
+      "agreement_iou20": 0.1454,
+      "gradcam_border_share": 0.2303,
+      "lime_pos_border_share": 0.1875,
+      "del_gradcam": [
+        0.70369,
+        0.71311,
+        0.44846,
+        0.99049,
+        0.99918,
+        0.99643
+      ],
+      "del_gradcam_logit": [
+        0.865,
+        0.911,
+        -0.207,
+        4.646,
+        7.102,
+        5.631
+      ],
+      "del_lime": [
+        0.70369,
+        0.02868,
+        0.00337,
+        0.00789,
+        0.00016,
+        0.0
+      ],
+      "del_lime_logit": [
+        0.865,
+        -3.523,
+        -5.69,
+        -4.834,
+        -8.76,
+        -13.267
+      ],
+      "m2_prob": 0.969912,
+      "m2_logit": 3.4731,
+      "m2_border_share": 0.2569,
+      "m2_rho_vs_m1": -0.1241
+    },
+    {
+      "case_id": "C6",
+      "outcome": "FP (near \u03c4=0.20)",
+      "filename": "IM-0071-0001.jpeg",
+      "true_name": "NORMAL",
+      "pred_name": "PNEUMONIA",
+      "prob_pneumonia": 0.205205,
+      "logit_pneumonia": -1.354075,
+      "exact_dup_in_trainval": false,
+      "patient_overlap_with_trainval": false,
+      "lime_r2": 0.5634,
+      "lime_r2_seed123": 0.5709,
+      "lime_stability_spearman": 0.8654,
+      "lime_stability_top5_jaccard": 0.6667,
+      "lime_coef_range": [
+        -2.124,
+        1.284
+      ],
+      "lime_prob_r2": 0.2547,
+      "lime_prob_r2_seed123": 0.2458,
+      "lime_prob_stability_spearman": 0.6078,
+      "lime_prob_stability_top5_jaccard": 0.6667,
+      "lime_prob_pos_border_share": 0.474,
+      "lime_prob_coef_range": [
+        -0.05217,
+        0.01918
+      ],
+      "agreement_spearman": 0.065,
+      "agreement_iou20": 0.1495,
+      "gradcam_border_share": 0.3042,
+      "lime_pos_border_share": 0.5487,
+      "del_gradcam": [
+        0.2052,
+        0.99984,
+        0.99906,
+        0.80316,
+        0.49338,
+        0.65396
+      ],
+      "del_gradcam_logit": [
+        -1.354,
+        8.737,
+        6.974,
+        1.406,
+        -0.026,
+        0.636
+      ],
+      "del_lime": [
+        0.2052,
+        0.03812,
+        0.00452,
+        0.00032,
+        0.00177,
+        0.00025
+      ],
+      "del_lime_logit": [
+        -1.354,
+        -3.228,
+        -5.395,
+        -8.05,
+        -6.334,
+        -8.314
+      ],
+      "m2_prob": 0.084148,
+      "m2_logit": -2.3873,
+      "m2_border_share": 0.5193,
+      "m2_rho_vs_m1": -0.2296
+    }
+  ]
+}

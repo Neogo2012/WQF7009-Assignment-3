@@ -1,0 +1,100 @@
+{
+  "seed": 42,
+  "class_to_idx": {
+    "NORMAL": 0,
+    "PNEUMONIA": 1
+  },
+  "positive_class": "PNEUMONIA",
+  "source": {
+    "dataset_name": "Chest X-Ray Images (Pneumonia)",
+    "original_citation": "Kermany et al. (2018), Cell / Mendeley Data v2 (DOI: 10.17632/rscbjbr9sj.2)",
+    "download_url": "https://www.kaggle.com/api/v1/datasets/download/paultimothymooney/chest-xray-pneumonia",
+    "kaggle_page": "https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia",
+    "access_date": "2026-12-22",
+    "archive_filename": "chest-xray-pneumonia.zip",
+    "archive_bytes": 2463365435,
+    "archive_sha256": "f569fe885b0f921e836f3d6bcc8d7b3442f5e0ca4db4533d06b8cf25d2114ea1",
+    "zip_extracted_canonical_files": 5856,
+    "zip_skipped_nested_duplicate_files": 5864,
+    "zip_skipped_macosx_files": 0,
+    "zip_skipped_other_files": 5871
+  },
+  "original_loaded_total": 5856,
+  "original_counts": {
+    "train": {
+      "NORMAL": 1341,
+      "PNEUMONIA": 3875
+    },
+    "val": {
+      "NORMAL": 8,
+      "PNEUMONIA": 8
+    },
+    "test": {
+      "NORMAL": 234,
+      "PNEUMONIA": 390
+    }
+  },
+  "excluded_files": [],
+  "image_modes": {
+    "L": 5573,
+    "RGB": 283
+  },
+  "image_formats": {
+    "JPEG": 5856
+  },
+  "image_size_stats": {
+    "width_min": 384,
+    "width_median": 1281,
+    "width_max": 2916,
+    "height_min": 127,
+    "height_median": 888,
+    "height_max": 2713
+  },
+  "pneumonia_filename_subtypes": {
+    "bacteria": 2780,
+    "virus": 1493
+  },
+  "trainval_exact_duplicates_removed": 26,
+  "trainval_duplicate_label_conflicts": 0,
+  "trainval_multiclass_patient_groups": 0,
+  "test_internal_exact_duplicates": 6,
+  "test_exact_byte_overlap_with_trainval": 0,
+  "test_patient_group_overlap_count": 170,
+  "test_patient_group_overlap_images": 320,
+  "test_patient_group_overlap_examples": [
+    "person1",
+    "person10",
+    "person100",
+    "person101",
+    "person102",
+    "person103",
+    "person104",
+    "person108",
+    "person109",
+    "person11"
+  ],
+  "final_train_val_group_overlap": 0,
+  "final_train_val_hash_overlap": 0,
+  "final_counts": {
+    "train": {
+      "NORMAL": 1146,
+      "PNEUMONIA": 3274,
+      "total": 4420,
+      "unique_patient_groups": 2434
+    },
+    "val": {
+      "NORMAL": 202,
+      "PNEUMONIA": 584,
+      "total": 786,
+      "unique_patient_groups": 427
+    },
+    "test": {
+      "NORMAL": 234,
+      "PNEUMONIA": 390,
+      "total": 624,
+      "unique_patient_groups": 427
+    }
+  },
+  "final_total_used": 5830,
+  "pos_weight_train": 0.350031
+}
